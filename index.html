@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brew & Bloom is a cozy grimoire-style potion brewing game.">
+  <title>Brew & Bloom</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="visually-hidden">
+    <h1>Brew & Bloom</h1>
+  </header>
+
+  <main class="game" id="app">
+    <section class="cover-screen" id="coverScreen" aria-labelledby="coverTitle">
+      <div class="cover-writing">
+        <p>An alchemical grimoire</p>
+        <h2 id="coverTitle">Brew &amp; Bloom</h2>
+        <form class="start-form" id="playerForm">
+          <label for="playerName">Apprentice name</label>
+          <input id="playerName" name="playerName" type="text" placeholder="Mira" maxlength="18" autocomplete="given-name" autofocus>
+          <button class="cover-button" type="submit">Start Game</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="play-screen is-hidden" id="playScreen" aria-label="Open alchemy grimoire">
+      <div class="mobile-title"><span id="mobileApprenticeName">Mira</span>'s Grimoire</div>
+      <div class="book-layer">
+        <article class="left-page" aria-labelledby="pageTitle">
+          <nav class="page-tabs" aria-label="Grimoire sections">
+            <button class="page-tab is-active" type="button" data-tab="recipes">Recipe Book</button>
+            <button class="page-tab" type="button" data-tab="shop">Shop</button>
+            <button class="page-tab" type="button" data-tab="journal">Journal</button>
+          </nav>
+
+          <section class="page-view is-active" data-page="recipes">
+            <h2 id="pageTitle">Recipe Book <alchemy-mark></alchemy-mark></h2>
+            <div class="potion-list" id="recipeList"></div>
+            <section class="recipe-text" aria-label="Selected recipe">
+              <button class="recipe-back" id="recipeBack" type="button">Back to potions</button>
+              <div class="script-lines" id="recipeDetail"></div>
+            </section>
+          </section>
+
+          <section class="page-view" data-page="shop" hidden>
+            <h2>Shop</h2>
+            <form class="shop-tools" id="shopTools">
+              <label for="shopSearch">Search</label>
+              <input id="shopSearch" type="search" placeholder="crystal, mushroom">
+              <label class="checkbox-line">
+                <input id="availableOnly" type="checkbox">
+                Affordable only
+              </label>
+            </form>
+            <div class="shop-list" id="shopList"></div>
+          </section>
+
+          <section class="page-view" data-page="journal" hidden>
+            <h2>Journal</h2>
+            <dl class="journal-stats">
+              <div>
+                <dt>Apprentice</dt>
+                <dd id="journalName">Mira</dd>
+              </div>
+              <div>
+                <dt>Coins</dt>
+                <dd id="journalCoins">0</dd>
+              </div>
+              <div>
+                <dt>Successful brews</dt>
+                <dd id="journalBrews">0</dd>
+              </div>
+              <div>
+                <dt>Unlocked recipes</dt>
+                <dd id="journalRecipes">2</dd>
+              </div>
+            </dl>
+            <button class="ink-button" id="resetGame" type="button">Reset progress</button>
+          </section>
+        </article>
+
+        <article class="right-page" aria-labelledby="cauldronTitle">
+          <div class="status-line">
+            <span>Welcome, <strong id="apprenticeName">Mira</strong></span>
+            <span class="connection" id="connectionStatus">Online</span>
+            <span class="coin-count"><img src="assets/svg/coin.svg" alt=""> <span id="coinCount">0</span></span>
+          </div>
+
+          <button class="stir-button" id="stirButton" type="button" style="--progress: 0%">Hold to stir</button>
+
+          <section class="cauldron-zone" aria-labelledby="cauldronTitle">
+            <h2 id="cauldronTitle" class="visually-hidden">Cauldron</h2>
+            <div class="cauldron-drop" id="cauldronDrop" tabindex="0" aria-label="Drop ingredients into the cauldron">
+              <div class="cauldron-stack">
+                <canvas id="cauldronLiquidCanvas" width="420" height="120" aria-hidden="true"></canvas>
+                <img class="cauldron-img" src="assets/images/cauldron.png" alt="Empty alchemist cauldron">
+                <canvas id="cauldronBubbleCanvas" width="420" height="180" aria-hidden="true"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <div class="brew-row">
+            <button class="ink-button" id="clearCauldron" type="button">Clear</button>
+            <button class="ink-button" id="brewButton" type="button">Brew</button>
+          </div>
+
+          <p class="selected-list" id="selectedList" aria-label="Selected ingredients">No ingredients</p>
+          <p class="ritual-status" id="ritualStatus">Choose a potion, then add ingredients.</p>
+          <div class="result-line" id="resultCard">The cauldron is waiting.</div>
+        </article>
+      </div>
+
+      <aside class="ingredient-drawer" id="ingredientDrawer" aria-label="Player ingredients">
+        <button class="drawer-toggle" id="drawerToggle" type="button" aria-expanded="true" aria-controls="ingredientDrawer">Ingredients</button>
+        <img class="drawer-corner top-left" src="assets/svg/corner-ornament.svg" alt="">
+        <img class="drawer-corner top-right" src="assets/svg/corner-ornament.svg" alt="">
+        <h2>My Ingredients</h2>
+        <div class="ingredient-grid" id="ingredientGrid"></div>
+        <img class="drawer-corner bottom-left" src="assets/svg/corner-ornament.svg" alt="">
+        <img class="drawer-corner bottom-right" src="assets/svg/corner-ornament.svg" alt="">
+      </aside>
+    </section>
+  </main>
+
+  <template id="ingredientTemplate">
+    <button class="ingredient-card" type="button" draggable="true">
+      <span class="ingredient-frame">
+        <img alt="">
+        <span class="ingredient-count"></span>
+      </span>
+      <span class="ingredient-name"></span>
+    </button>
+  </template>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

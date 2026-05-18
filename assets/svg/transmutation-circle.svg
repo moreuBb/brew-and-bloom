@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Transmutation circle">
+  <g fill="none" stroke="#2b1a10" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="218"/>
+    <circle cx="256" cy="256" r="154"/>
+    <path d="M256 74 414 348H98Z"/>
+    <path d="M256 438 98 164h316Z"/>
+    <circle cx="256" cy="256" r="44"/>
+    <path d="M256 102v48M256 362v48M102 256h48M362 256h48"/>
+    <path d="M162 132l34 34M350 346l34 34M380 132l-34 34M166 346l-34 34"/>
+    <path d="M256 212v88M212 256h88"/>
+    <path d="M256 28c18 28 18 28 0 56-18-28-18-28 0-56Z"/>
+    <path d="M256 428c18 28 18 28 0 56-18-28-18-28 0-56Z"/>
+    <path d="M28 256c28-18 28-18 56 0-28 18-28 18-56 0Z"/>
+    <path d="M428 256c28-18 28-18 56 0-28 18-28 18-56 0Z"/>
+  </g>
+</svg>
