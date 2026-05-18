@@ -81,20 +81,20 @@ button {
   display: grid;
   place-items: center;
   background-image: url("../assets/backgrounds/grimoire-cover.png");
-}
 
-.cover-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #080503;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2;
-}
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #080503;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
 
-.cover-screen.is-opening::after {
-  animation: fadeToBlack 900ms ease-in forwards;
+  &.is-opening::after {
+    animation: fadeToBlack 900ms ease-in forwards;
+  }
 }
 
 .cover-writing {
@@ -282,23 +282,23 @@ input:focus-visible,
   opacity: 0;
   pointer-events: none;
   content-visibility: hidden;
-}
 
-.page-view.is-active {
-  display: block !important;
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-  content-visibility: visible;
-}
+  &.is-active {
+    display: block !important;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    content-visibility: visible;
+  }
 
-.page-view[hidden],
-.page-view:not(.is-active) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  content-visibility: hidden;
+  &[hidden],
+  &:not(.is-active) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    content-visibility: hidden;
+  }
 }
 
 .left-page h2,
@@ -657,19 +657,16 @@ alchemy-mark img {
   justify-content: center;
   gap: 2.5rem;
   margin-top: -7rem;
-}
 
-.brew-row .ink-button {
-  font-family: "Cinzel Decorative", Georgia, serif;
-  font-size: clamp(1rem, 1.6vw, 1.55rem);
-}
-
-.brew-row .ink-button {
-  min-width: clamp(120px, 7vw, 170px);
-  min-height: 48px;
-  border: 2px solid rgba(45, 27, 14, 0.88);
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(43, 24, 12, 0.16);
+  .ink-button {
+    min-width: clamp(120px, 7vw, 170px);
+    min-height: 48px;
+    border: 2px solid rgba(45, 27, 14, 0.88);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(43, 24, 12, 0.16);
+    font-family: "Cinzel Decorative", Georgia, serif;
+    font-size: clamp(1rem, 1.6vw, 1.55rem);
+  }
 }
 
 #clearCauldron {
@@ -731,10 +728,18 @@ alchemy-mark img {
   box-shadow: -14px 16px 32px rgba(18, 9, 4, 0.38);
   overflow: visible;
   transition: transform 320ms ease;
-}
 
-.ingredient-drawer.is-collapsed {
-  transform: translateX(calc(100% - 42px));
+  &.is-collapsed {
+    transform: translateX(calc(100% - 42px));
+  }
+
+  & h2 {
+    margin: 0 0 1rem;
+    text-align: center;
+    color: var(--gold);
+    font-size: clamp(1.25rem, 1.6vw, 1.8rem);
+    letter-spacing: 0;
+  }
 }
 
 .drawer-toggle {
@@ -749,14 +754,6 @@ alchemy-mark img {
   writing-mode: vertical-rl;
   text-transform: uppercase;
   transform: translateY(-50%);
-}
-
-.ingredient-drawer h2 {
-  margin: 0 0 1rem;
-  text-align: center;
-  color: var(--gold);
-  font-size: clamp(1.25rem, 1.6vw, 1.8rem);
-  letter-spacing: 0;
 }
 
 .ingredient-grid {
